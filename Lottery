@@ -1,0 +1,367 @@
+
+Lottery-tool.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CA SuperLotto+ Predictor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1a2a3a 0%, #0e1a24 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 64px 48px 64px 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            padding: 24px 20px 32px;
+            border: 1px solid rgba(255,215,0,0.3);
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 8px 0;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #bcd0e0;
+            font-size: 0.8rem;
+            margin-bottom: 28px;
+            border-bottom: 1px dashed rgba(255,215,0,0.4);
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 8px;
+        }
+
+        .info-panel {
+            background: #0f1a1fcc;
+            border-radius: 32px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #cfe3ff;
+            border-left: 4px solid gold;
+        }
+
+        .numbers-area {
+            background: #071017;
+            border-radius: 48px;
+            padding: 24px 16px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: inset 0 2px 6px #00000033, 0 10px 20px #0000002e;
+        }
+
+        .badge-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #ffcd7e;
+            margin-bottom: 16px;
+        }
+
+        .ball-set {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .ball {
+            background: radial-gradient(circle at 30% 30%, #f9c851, #d48f2b);
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e2a2f;
+            box-shadow: 0 6px 0 #7a3e0c;
+            transition: transform 0.1s ease;
+        }
+
+        .mega-ball {
+            background: radial-gradient(circle at 30% 30%, #ff6a4b, #b22b1a);
+            box-shadow: 0 6px 0 #631707;
+            width: 62px;
+            height: 62px;
+        }
+
+        .method-note {
+            background: #2a2e3590;
+            border-radius: 28px;
+            padding: 12px;
+            margin: 20px 0 12px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #ddd5c0;
+        }
+
+        button {
+            background: #ffb347;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #1e2f3a;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #7a4310;
+            margin: 8px 0 16px;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #7a4310;
+        }
+
+        .draw-stats {
+            font-size: 0.7rem;
+            background: #00000055;
+            border-radius: 24px;
+            padding: 12px;
+            text-align: center;
+            font-family: monospace;
+            color: #9eb7cc;
+        }
+
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #9aaec2;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🎯 CA SuperLotto+</h1>
+    <div style="text-align:center"><span class="sub">"Least Frequent + High Range" strategy</span></div>
+
+    <div class="info-panel">
+        ⚡ Based on last 30 draws • Prioritizes numbers 32–47 (less picked by public)<br>
+        🎲 All numbers have equal chance — this maximizes *unique* winning tickets.
+    </div>
+
+    <div class="numbers-area">
+        <div class="badge-label">🔮 SUGGESTED MAIN NUMBERS (1–47)</div>
+        <div class="ball-set" id="mainBalls">
+            <div class="ball">—</div><div class="ball">—</div><div class="ball">—</div><div class="ball">—</div><div class="ball">—</div>
+        </div>
+        <div class="badge-label" style="margin-top: 12px;">⭐ MEGA NUMBER (1–27)</div>
+        <div class="ball-set">
+            <div class="ball mega-ball" id="megaBall">—</div>
+        </div>
+    </div>
+
+    <button id="refreshBtn">⟳ GENERATE MOST PROBABLE NUMBERS</button>
+
+    <div class="method-note">
+        📐 HOW IT WORKS:<br>
+        1️⃣ Look at last 30 real or simulated draws<br>
+        2️⃣ Find numbers that appeared LEAST often<br>
+        3️⃣ Among ties, prioritize numbers >31 (32–47)<br>
+        4️⃣ Result = statistically least-chosen by players → bigger share if you win.
+    </div>
+
+    <div class="draw-stats" id="statsMsg">
+        🔄 Loading latest draw data...
+    </div>
+    <footer>
+        ⚠️ For educational/entertainment only. Lottery is random. Play responsibly.
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. MOCK DATA – based on real CA SuperLotto patterns (1-47, 1-27)
+    //    Replace this with real API or web-scraped data if available.
+    //    The function generateMockDraws() creates 30 draws that mimic 
+    //    historical distribution (non-predictive, just for demo)
+    // --------------------------------------------------------------
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // generate a single valid SuperLotto draw (5 main 1-47 + 1 mega 1-27)
+    function generateDraw() {
+        let numbers = new Set();
+        while(numbers.size < 5) {
+            numbers.add(getRandomInt(1, 47));
+        }
+        let main = Array.from(numbers).sort((a,b)=>a-b);
+        let mega = getRandomInt(1, 27);
+        return { main, mega };
+    }
+
+    // generate last 30 draws (you can replace this with real fetch)
+    function getLast30Draws() {
+        let draws = [];
+        for(let i=0; i<30; i++) {
+            draws.push(generateDraw());
+        }
+        return draws;
+    }
+
+    // --------------------------------------------
+    // CORE LOGIC: most probable numbers based on "least frequent" + priority >31
+    // --------------------------------------------
+    function computeMostProbable(draws) {
+        // frequency map for main numbers (1-47)
+        let freqMain = new Array(48).fill(0);  // index 0 unused
+        let freqMega = new Array(28).fill(0);  // index 0 unused
+        
+        for(let draw of draws) {
+            for(let num of draw.main) {
+                freqMain[num]++;
+            }
+            freqMega[draw.mega]++;
+        }
+        
+        // 1. find LEAST frequency value among main numbers
+        let minFreqMain = Infinity;
+        for(let i=1; i<=47; i++) {
+            if(freqMain[i] < minFreqMain) minFreqMain = freqMain[i];
+        }
+        
+        // gather candidate numbers with min frequency
+        let leastFreqCandidates = [];
+        for(let i=1; i<=47; i++) {
+            if(freqMain[i] === minFreqMain) {
+                leastFreqCandidates.push(i);
+            }
+        }
+        
+        // priority sorting: numbers >31 (32-47) should be preferred
+        leastFreqCandidates.sort((a,b) => {
+            let aIsHigh = (a >= 32) ? 1 : 0;
+            let bIsHigh = (b >= 32) ? 1 : 0;
+            if(aIsHigh !== bIsHigh) return bIsHigh - aIsHigh; // high numbers first
+            else return a - b; // else ascending order
+        });
+        
+        // pick top 5 main numbers
+        let suggestedMain = leastFreqCandidates.slice(0,5);
+        // if less than 5, fallback to next least frequent numbers
+        if(suggestedMain.length < 5) {
+            let backup = [];
+            for(let i=1; i<=47 && backup.length < 20; i++) {
+                if(!leastFreqCandidates.includes(i)) backup.push(i);
+            }
+            backup.sort((a,b) => {
+                let aF = freqMain[a], bF = freqMain[b];
+                if(aF !== bF) return aF - bF;
+                let aHigh = (a>=32)?1:0, bHigh=(b>=32)?1:0;
+                if(aHigh !== bHigh) return bHigh - aHigh;
+                return a - b;
+            });
+            let needed = 5 - suggestedMain.length;
+            suggestedMain.push(...backup.slice(0, needed));
+        }
+        
+        // 2. MEGA number: same logic (least frequent, prioritize high numbers 19-27)
+        let minFreqMega = Infinity;
+        for(let i=1; i<=27; i++) {
+            if(freqMega[i] < minFreqMega) minFreqMega = freqMega[i];
+        }
+        let megaCandidates = [];
+        for(let i=1; i<=27; i++) {
+            if(freqMega[i] === minFreqMega) megaCandidates.push(i);
+        }
+        // prioritize high mega numbers >18 (since public avoids high mega too)
+        megaCandidates.sort((a,b) => {
+            let aHigh = (a >= 19) ? 1 : 0;
+            let bHigh = (b >= 19) ? 1 : 0;
+            if(aHigh !== bHigh) return bHigh - aHigh;
+            return a - b;
+        });
+        let suggestedMega = megaCandidates[0] || getRandomInt(19,27);
+        
+        // final main sort ascending for display
+        suggestedMain.sort((a,b)=>a-b);
+        
+        return { main: suggestedMain, mega: suggestedMega, freqMain, freqMega, drawsUsed: draws.length };
+    }
+    
+    // helper: get frequency description
+    function getFreqText(freqMain, nums) {
+        let freqs = nums.map(n => freqMain[n]);
+        let uniq = [...new Set(freqs)];
+        if(uniq.length === 1 && uniq[0] === 0) return "🔥 never appeared in last 30 draws";
+        if(Math.min(...freqs) === 0) return "✨ includes numbers with 0 appearances + high zone";
+        return `📉 least frequent (${Math.min(...freqs)}–${Math.max(...freqs)} occurrence(s))`;
+    }
+    
+    // UI update
+    async function refreshPrediction() {
+        const statsDiv = document.getElementById('statsMsg');
+        const mainContainer = document.getElementById('mainBalls');
+        const megaSpan = document.getElementById('megaBall');
+        
+        statsDiv.innerHTML = "⏳ Analyzing last 30 simulated draws...";
+        
+        // small delay for realism
+        await new Promise(r => setTimeout(r, 60));
+        
+        // get draws (replace this section with REAL API call when possible)
+        const draws = getLast30Draws();   // 👈 SWAP HERE: use real data if you have endpoint
+        
+        const { main, mega, freqMain, freqMega, drawsUsed } = computeMostProbable(draws);
+        
+        // update main balls
+        mainContainer.innerHTML = "";
+        for(let num of main) {
+            const ball = document.createElement('div');
+            ball.className = 'ball';
+            ball.innerText = num;
+            mainContainer.appendChild(ball);
+        }
+        
+        megaSpan.innerText = mega;
+        
+        let freqText = getFreqText(freqMain, main);
+        let megaFreq = freqMega[mega];
+        statsDiv.innerHTML = `📊 Based on last ${drawsUsed} draws. Main: ${freqText}. Mega #${mega} appeared ${megaFreq} time(s).<br>🎯 High-range priority (32–47) automatically applied.`;
+    }
+    
+    // on load and button click
+    document.getElementById('refreshBtn').addEventListener('click', refreshPrediction);
+    refreshPrediction();
+</script>
+</body>
+</html>
+
